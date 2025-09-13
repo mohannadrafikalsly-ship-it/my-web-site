@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>action</title>
+  <link rel="stylesheet" href="../css/series1.css">
+  	<style>
+    @media (max-width: 768px) {
+      body { background: #000; }
+    }
+  </style>
+</head>
+<body> 
+  <div class="video-container">
+    <video id="mainVideo" controls autoplay>
+      <source id="videoSource" src="../vedio/series/action/series1/s2.mkv" type="video/mp4">
+      <track id="subtitleTrack" src="../subtitles/a.vtt" kind="subtitles" srclang="ar" label="Arabic" default>
+      متصفحك لا يدعم تشغيل الفيديو.
+    </video>
+  </div>
+
+  <div class="gallery">
+    <h2> الحلقات</h2>
+    <div class="thumbnails">
+      <img src="../images/se action/ucm_postre013.webp" alt="حلقة 2" onclick="loadMovie('s2.mkv', 'c.vtt', 'ucm_postre024.webp')">
+      <img src="../images/se action/ucm_postre013.webp" alt="حلقة 3" onclick="loadMovie('s3.mkv', 'd.vtt', 'ucm_postre017.webp')">
+      <img src="../images/se action/ucm_postre013.webp" alt="حلقة 4" onclick="loadMovie('s4.mkv', 'e.vtt', 'ucm_postre02.jpg')">
+      <img src="../images/se action/ucm_postre013.webp" alt="حلقة 5" onclick="loadMovie('s5.mkv', 'e.vtt', 'ucm_postre02.jpg')">
+	  <img src="../images/se action/ucm_postre013.webp" alt="حلقة 6" onclick="loadMovie('s6.mkv', 'e.vtt', 'ucm_postre02.jpg')">
+	  <img src="../images/se action/ucm_postre013.webp" alt="حلقة 7" onclick="loadMovie('s7.mkv', 'e.vtt', 'ucm_postre02.jpg')">
+      <img src="../images/se action/ucm_postre013.webp" alt="حلقة 8" onclick="loadMovie('s8.mkv', 'e.vtt', 'ucm_postre02.jpg')">
+      <img src="../images/se action/ucm_postre013.webp" alt="حلقة 9" onclick="loadMovie('s9.mkv', 'e.vtt', 'ucm_postre02.jpg')">
+
+	</div>
+  </div>
+
+  <script>
+    function loadMovie(videoFile, subtitleFile, posterFile) {
+      const video = document.getElementById('mainVideo');
+      const source = document.getElementById('videoSource');
+      const track = document.getElementById('subtitleTrack');
+
+      source.src = `../vedio/series/action/series1/${videoFile}`;
+      track.src = `../subtitles/${subtitleFile}`;
+      video.poster = `../img/pster/img/${posterFile}`;
+      video.load();
+      video.play();
+
+      if (video.requestFullscreen) {
+        video.requestFullscreen();
+      } else if (video.webkitRequestFullscreen) {
+        video.webkitRequestFullscreen();
+      } else if (video.msRequestFullscreen) {
+        video.msRequestFullscreen();
+      }
+    }
+  </script>
+</body>
+</html>
